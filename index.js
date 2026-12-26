@@ -76,6 +76,21 @@ equalDivision(show, direction, n, m, name) {
   }
 },
 
+angleDivision(show, direction, n, [line_1, line_2], name) {
+  let size;
+  if (direction == "acute") {
+    size = 0;
+  }
+  else if (direction == "obtuse") {
+    size = 1;
+  }
+	const [x1, y1] = this.cross(line_1, line_2);
+	const x2 = 0;
+	const y2 = Math.tan(Math.min(this.slope(line_1),
+	this.slope(line_2))+Math.abs(Math.PI*size-(Math.atan(this.slope(line_1))-Math.atan(this.slope(line_2))))/n)*(x2-x1)+y1;
+	this.writeLine(show, [x1, y1], [x2, y2], name);
+},
+
 vectorToVector(show, [x1, y1], [x2, y2], name) {
   this.record(show, [x1, y1], [x2, y2], name);
 },
