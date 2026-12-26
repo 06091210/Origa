@@ -1,46 +1,81 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>Origa</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width">
+	<title>Origa</title>
 </head>
+
 <body>
-  <canvas height="600" width="600" id="canvas"></canvas>
-  <script src="https://06091210.github.io/Origa/index.js"></script>
-  <script>
-    const canvas = document.getElementById("canvas");
-    const ctx = canvas.getContext("2d");
-    origa.setup();
-    
-    ctx.beginPath();
-    origa.square();
-    origa.frame();
-    origa.equalDivision(false, "row", 32, [], "base");
-    origa.equalDivision(false, "row", 2, [], "zero");
-    origa.equalDivision(false, "row", 32, [13, 14], "first");
-    origa.equalDivision(true, "row", 32, [15, 17], "second");
-    origa.valley();
-    origa.equalDivision(false, "line", 32, [1], "third");
-    origa.writeLine(true, ["first2", "third1"], [1, "third1"], "fourth1");
-    origa.mirror(true, "fourth1", "zero1", "fourth2");
-    origa.writeLine(true, ["third1", "first2"], ["first2", 500], "fifth1");
-    origa.mirror(true, "fifth1", "zero1", "fifth2");
-    origa.writeLine(true, ["fourth1", "fifth1"], ["second1", 1], "sixth1");
-    origa.mirror(true, "sixth1", "zero1", "sixth2");
-    origa.mountain();
-    origa.writeLine(true, ["first2", "third1"], ["first1", 1], "seventh1");
-    origa.mirror(true, "seventh1", "zero1", "seventh2");
-    origa.valley();
-    origa.equalDivision(false, "row", 32, [7, 25], "eighth");
-    origa.writeLine(true, ["eighth1", "third1"], ["base2", 1], "ninth1");
-    origa.mirror(true, "ninth1", "zero1", "ninth2");
-    origa.writeLine(true, ["ninth1", "fourth1"], ["eighth1", 500], "tenth1");
-    origa.mirror(true, "tenth1", "zero1", "tenth2");
-    origa.mountain();
-    ctx.stroke();
-    
-    console.log(origa.Lines);
-  </script>
+	<canvas height="600" width="600" id="canvas"></canvas>
+	<button id="download">download</button>
+	<script src="https://06091210.github.io/Origa/index.js?"></script>
+	<script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      
+      origa.setup();
+      ctx.beginPath();
+      
+      origa.equalDivision(false, "row", 4, [], "aid1_");
+      origa.equalDivision(false, "line", 4, [], "aid2_");
+      origa.equalDivision(false, "row", 16, [1, 6, 7, 9, 10, 15], "aid3_");
+      origa.equalDivision(false, "line", 16, [1, 6, 7, 9, 10, 15], "aid4_");
+      origa.previous();
+      
+      origa.writeLine(true, origa.startC, ["aid3_3", "aid4_3"], "1_1");
+      origa.writeLine(true, [origa.startC[0]+origa.side, origa.startC[1]+origa.side], ["aid3_4", "aid4_4"], "1_2");
+      origa.valley();
+      
+      origa.writeLine(true, [origa.startC[0]+origa.side, origa.startC[1]], ["aid3_4", "aid4_3"], "1_3");
+      origa.writeLine(true, [origa.startC[0], origa.startC[1]+origa.side], ["aid3_3", "aid4_4"], "1_4");
+      origa.mountain();
+      
+      origa.writeLine(true, origa.start("aid1_2"), origa.start("aid2_2"), "2_1");
+      origa.mirror(true, "2_1", "1_3", "2_2");
+      origa.writeLine(true, ["aid3_3", "aid4_3"], ["aid3_3", "aid4_4"], "3_1");
+      origa.mirror(true, "3_1", "aid1_2", "3_2");
+      origa.writeLine(true, ["aid3_3", "aid4_1"], ["aid2_1", "aid3_5"], "4_1");
+      origa.mirror(true, "4_1", "aid2_1", "4_2");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "4_1", Math.PI, "4_3");
+      origa.mirror(true, "4_3", "aid2_3", "4_4");
+      origa.writeLine(true, ["aid3_5", "aid2_1"], ["aid1_3", "aid2_1"], "5_1");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "5_1", Math.PI, "5_2");
+      origa.writeLine(true, ["aid1_1", "aid4_2"], ["aid1_1", "aid2_3"], "6_1");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "6_1", Math.PI, "6_2");
+      origa.writeLine(true, [origa.startC[0], "aid4_5"], ["aid3_1", "aid4_4"], "7_1");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "7_1", Math.PI, "7_2");
+      origa.valley();
+      
+      origa.writeLine(true, origa.start("aid1_2"), origa.end("aid2_2"), "2_3");
+      origa.mirror(true, "2_3", "1_1", "2_4");
+      origa.writeLine(true, ["aid3_3", "aid4_3"], ["aid3_4", "aid4_3"], "3_3");
+      origa.mirror(true, "3_3", "aid2_2", "3_4");
+      origa.writeLine(true, ["aid1_3", "aid4_5"], ["aid3_6", "aid4_3"], "4_5");
+      origa.mirror(true, "4_5", "aid1_3", "4_6");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "4_5", Math.PI, "4_7");
+      origa.mirror(true, "4_7", "aid1_1", "4_8");
+      origa.writeLine(true, ["aid1_1", "aid2_1"], ["aid1_1", "aid4_2"], "5_3");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "5_3", Math.PI, "5_4");
+      origa.writeLine(true, ["aid1_1", "aid2_1"], ["aid3_5", "aid2_1"], "6_3");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "6_3", Math.PI, "6_4");
+      origa.writeLine(true, ["aid3_2", origa.startC[1]], ["aid3_3", "aid4_1"], "7_3");
+      origa.rotate(true, origa.cross("aid1_2", "aid2_2"), "7_3", Math.PI, "7_4");
+      origa.mountain();
+      
+      origa.square();
+      origa.frame();
+      ctx.stroke();
+      console.log(origa.Lines);
+      
+      document.getElementById("download").onclick = (event) => {
+        let link = document.createElement("a");
+        link.href = canvas.toDataURL("image/png");
+        link.download = "Origa.png";
+        link.click();
+      }
+	</script>
 </body>
+
 </html>
