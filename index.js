@@ -249,6 +249,14 @@ mirror(show, line, axis, name) {
   this.writeLine(show, [x21, y21], [x22, y22], name);
 },
 
+function rotate(show, [x, y], line, theta, name) {
+  const x1 = Math.cos(theta)*(this.start(line)[0]-x)-Math.sin(theta)*(this.start(line)[1]-y)+x;
+  const y1 = Math.sin(theta)*(this.start(line)[0]-x)+Math.cos(theta)*(this.start(line)[1]-y)+y;
+  const x2 = Math.cos(theta)*(this.end(line)[0]-x)-Math.sin(theta)*(this.end(line)[1]-y)+x;
+  const y2 = Math.sin(theta)*(this.end(line)[0]-x)+Math.cos(theta)*(this.end(line)[1]-y)+y;
+  this.writeLine(show, [x1, y1], [x2, y2], name);
+},
+
 record(show, [x1, y1], [x2, y2], name) {
   if (show) {
     this.ctx.moveTo(x1, y1);
